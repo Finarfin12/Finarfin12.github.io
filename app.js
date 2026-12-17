@@ -41,7 +41,7 @@
     }
 
     var btn = document.getElementById("lang-btn");
-    if (btn && dict.lang_aria) btn.setAttribute("aria-label", dict.lang_aria);
+    if (btn && dict.lang_aria) btn.setAttribute("title", dict.lang_aria);
   }
 
   function renderVersions(versions) {
