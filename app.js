@@ -33,6 +33,13 @@
       var key = nodes[i].getAttribute("data-i18n");
       if (dict[key]) nodes[i].textContent = dict[key];
     }
+
+    var alts = document.querySelectorAll("[data-i18n-alt]");
+    for (var j = 0; j < alts.length; j++) {
+      var altKey = alts[j].getAttribute("data-i18n-alt");
+      if (dict[altKey]) alts[j].setAttribute("alt", dict[altKey]);
+    }
+
     var btn = document.getElementById("lang-btn");
     if (btn && dict.lang_aria) btn.setAttribute("aria-label", dict.lang_aria);
   }
@@ -42,6 +49,15 @@
     var aEl = document.getElementById("aksera-ver");
     if (tEl && versions.trasea) tEl.textContent = versions.trasea;
     if (aEl && versions.aksera) aEl.textContent = versions.aksera;
+
+    var tNodes = document.querySelectorAll(".trasea-ver-text");
+    for (var i = 0; i < tNodes.length; i++) {
+      if (versions.trasea) tNodes[i].textContent = versions.trasea;
+    }
+    var aNodes = document.querySelectorAll(".aksera-ver-text");
+    for (var j = 0; j < aNodes.length; j++) {
+      if (versions.aksera) aNodes[j].textContent = versions.aksera;
+    }
   }
 
   function latestStableTag(payload) {
