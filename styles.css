@@ -41,13 +41,14 @@ html {
   color: var(--text);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .skip-link {
