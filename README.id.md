@@ -14,6 +14,7 @@ Halaman depan terpadu untuk dua alat kreatif desktop offline karya Finarfin12:
 - **02 / Daftar alat:** Delapan sel padat (empat per aplikasi) dipisah garis tipis, masing-masing dengan screenshot selebar sel, ikon bertumpuk, nama dua warna, badge versi rilis, dan chip platform.
 - **03 / Prinsip:** Enam standar bersama tentang kerja offline, tanpa langganan, open source MIT, verifikasi SHA-256, dwibahasa EN/ID, serta kunci API AI sendiri.
 - **04 / Alur:** Tiga langkah dari sketsa ke font.
+- **Teks:** kalimat hero dan prinsip offline memakai "proyek font" dan menyebut TTF dan WOFF2 untuk Aksera; kata "UFO" tidak lagi muncul di teks halaman.
 - **Penutup dan footer:** Tautan langsung ke kedua halaman landing, bagian unduhan, changelog, dan daftar issue GitHub.
 
 ## Desain
