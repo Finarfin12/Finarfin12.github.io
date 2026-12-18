@@ -9,7 +9,7 @@ Unified entry page for two offline desktop creative tools by Finarfin12:
 
 ## Page Sections
 
-- **Hero:** A wide FINSTOOLS wordmark over an animated spiral drawn on a 2D canvas, with floating feature icon tiles, a section index, and a measuring ruler on the right edge.
+- **Hero:** A wide FINSTOOLS wordmark over slow-moving cubic Bezier curves with square anchor points and handles, thin font-metric lines (cap height, x-height, baseline) behind the wordmark, and floating feature icon tiles.
 - **01 / Two apps:** App tiles, a grid of 12 feature icons, direct buttons, and a share row (copy link, X, Reddit, Bluesky, LinkedIn).
 - **02 / Tool list:** Eight dense cells (four per app) separated by thin lines, each with a full-width screenshot, a stacked icon, a two-color name, live release badges, and platform chips.
 - **03 / Principles:** Six shared standards covering offline workflow, no subscriptions, MIT open source, SHA-256 checksums, EN/ID support, and bring-your-own AI key.
@@ -26,7 +26,7 @@ Dark by default with a light theme toggle (saved in `localStorage`). Layout is a
 - Self-hosted fonts under the SIL Open Font License, with license files in `fonts/`: Archivo, Inter, Geist Mono, and Instrument Serif Italic.
 - Icons are original SVG tiles in `img/icons/`; screenshots are WebP files in `img/shots/`.
 - Queries only the public GitHub Releases API (`Finarfin12/trasea` and `Finarfin12/aksera`) with 15-minute `localStorage` caching and static version fallbacks.
-- The spiral pauses when offscreen or when the tab is hidden, and shows a still frame under reduced motion.
+- The Bezier hero animation pauses when offscreen or when the tab is hidden, and shows a still frame under reduced motion.
 
 ## License
 

@@ -9,7 +9,7 @@ Halaman depan terpadu untuk dua alat kreatif desktop offline karya Finarfin12:
 
 ## Isi Halaman
 
-- **Hero:** Wordmark FINSTOOLS yang lebar di atas spiral animasi (canvas 2D), dengan ubin ikon fitur yang melayang, indeks bagian, dan penggaris di tepi kanan.
+- **Hero:** Wordmark FINSTOOLS yang lebar di atas kurva Bezier kubik yang bergerak pelan, lengkap dengan titik jangkar kotak dan handle, garis metrik huruf tipis (cap height, x-height, baseline) di belakang wordmark, dan ubin ikon fitur yang melayang.
 - **01 / Dua aplikasi:** Ubin aplikasi, grid 12 ikon fitur, tombol langsung, dan baris bagikan (salin tautan, X, Reddit, Bluesky, LinkedIn).
 - **02 / Daftar alat:** Delapan sel padat (empat per aplikasi) dipisah garis tipis, masing-masing dengan screenshot selebar sel, ikon bertumpuk, nama dua warna, badge versi rilis, dan chip platform.
 - **03 / Prinsip:** Enam standar bersama tentang kerja offline, tanpa langganan, open source MIT, verifikasi SHA-256, dwibahasa EN/ID, serta kunci API AI sendiri.
@@ -26,7 +26,7 @@ Gelap secara bawaan dengan tombol tema terang (disimpan di `localStorage`). Tata
 - Font di-host sendiri dengan lisensi SIL Open Font License, berkas lisensi ada di `fonts/`: Archivo, Inter, Geist Mono, dan Instrument Serif Italic.
 - Ikon berupa ubin SVG orisinal di `img/icons/`; screenshot berupa WebP di `img/shots/`.
 - Hanya memanggil API publik GitHub Releases (`Finarfin12/trasea` dan `Finarfin12/aksera`) dengan cache `localStorage` 15 menit dan cadangan versi statis.
-- Spiral berhenti saat di luar layar atau tab tersembunyi, dan tampil diam bila gerak dikurangi.
+- Animasi Bezier di hero berhenti saat di luar layar atau tab tersembunyi, dan tampil diam bila reduced motion aktif.
 
 ## Lisensi
 

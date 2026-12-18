@@ -147,54 +147,25 @@
     links.addEventListener("click", function (e) { if (e.target.closest("a")) close(false); });
   }
 
-  /* ---------- ruler ---------- */
-  function initRuler() {
-    var el = document.getElementById("ruler");
-    if (!el) return;
-    var STEP = 73, ticks = [], ticking = false;
-    function build() {
-      el.textContent = "";
-      ticks = [];
-      var n = Math.ceil(window.innerHeight / STEP) + 2;
-      for (var i = 0; i < n; i++) {
-        var t = document.createElement("div");
-        t.className = "rk";
-        var lab = document.createElement("i");
-        t.appendChild(lab);
-        el.appendChild(t);
-        ticks.push({ el: t, lab: lab });
-      }
-      update();
-    }
-    function update() {
-      ticking = false;
-      var y = window.scrollY || 0;
-      var first = Math.floor(y / STEP);
-      for (var i = 0; i < ticks.length; i++) {
-        var idx = first + i;
-        var top = idx * STEP - y;
-        ticks[i].el.style.transform = "translateY(" + top + "px)";
-        var major = idx % 5 === 0;
-        ticks[i].el.className = "rk" + (major ? " n" : "");
-        ticks[i].lab.textContent = major ? String(idx) : "";
-      }
-    }
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener("resize", build);
-    build();
-  }
-
-  /* ---------- hero spiral (own 2D canvas drawing) ---------- */
-  var canvas = document.getElementById("spiral");
+  /* ---------- hero: Bezier curves with anchors and handles, font metric lines ---------- */
+  var canvas = document.getElementById("bez");
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
   var cw = 0, ch = 0, dpr = 1, running = false, visible = true, raf = 0, t0 = performance.now();
-  var ARCS = [
-    { r: 1.0, a: 0.9, len: 1.0, w: 3, sp: 0.045, c: "#E5484D" },
-    { r: 1.0, a: 2.6, len: 1.3, w: 3, sp: -0.035, c: "#8B5CF6" },
-    { r: 1.0, a: 4.1, len: 0.9, w: 3, sp: 0.03, c: "#3B6BFF" },
-    { r: 1.02, a: 5.4, len: 1.1, w: 3, sp: -0.05, c: "#16A34A" },
-    { r: 0.97, a: 3.3, len: 0.7, w: 2.5, sp: 0.06, c: "#F97316" }
+  var metric = { cap: 0, xh: 0, base: 0 };
+  var CURVES = [
+    { c: "#6d8cff", p: [0.03, 0.74, 0.18, 0.22, 0.33, 0.98, 0.47, 0.54], ph: 0.0 },
+    { c: "#D946A8", p: [0.97, 0.30, 0.84, 0.86, 0.70, 0.08, 0.55, 0.58], ph: 1.7 },
+    { c: "#F97316", p: [0.07, 0.20, 0.20, 0.52, 0.29, 0.06, 0.41, 0.32], ph: 3.1 },
+    { c: "#16A34A", p: [0.94, 0.88, 0.80, 0.62, 0.67, 1.00, 0.59, 0.80], ph: 4.4 }
   ];
+  function measure() {
+    var f = document.querySelector(".wm-f");
+    if (!f || !canvas) return;
+    var r = f.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+    metric.cap = r.top - cr.top; metric.base = r.bottom - cr.top;
+    metric.left = r.left - cr.left;
+    metric.xh = metric.base - (metric.base - metric.cap) * 0.72;
+  }
   function resize() {
     if (!canvas) return;
     var rect = canvas.getBoundingClientRect();
@@ -202,6 +173,7 @@
     cw = rect.width; ch = rect.height;
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
+    measure();
     drawStatic();
   }
   function lineColor(a) {
@@ -212,48 +184,34 @@
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cw, ch);
-    var cx = cw / 2, cy = ch * 0.58;
-    var R = Math.max(220, Math.min(cw * 0.396, ch * 0.7));
     ctx.lineCap = "round";
-    // spiral
-    ctx.strokeStyle = lineColor(0.08); ctx.lineWidth = 1;
-    ctx.beginPath();
-    var turns = 7, steps = 720;
-    for (var i = 0; i <= steps; i++) {
-      var p = i / steps, ang = p * turns * Math.PI * 2 + time * 0.02, rr = 20 + (R * 0.98 - 20) * p;
-      var x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    // rings
-    [1, 0.82, 0.62, 0.4].forEach(function (f, k) {
-      ctx.strokeStyle = lineColor(k === 0 ? 0.14 : 0.06); ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, Math.PI * 2); ctx.stroke();
+    // font metric lines behind the wordmark
+    var labels = cw >= 768;
+    var M = [[metric.cap, "CAP HEIGHT"], [metric.xh, "X-HEIGHT"], [metric.base, "BASELINE"]];
+    ctx.lineWidth = 1; ctx.font = "500 10px 'Geist Mono',monospace"; ctx.textBaseline = "bottom";
+    M.forEach(function (m) {
+      ctx.strokeStyle = lineColor(0.12);
+      ctx.beginPath(); ctx.moveTo(0, Math.round(m[0]) + 0.5); ctx.lineTo(cw, Math.round(m[0]) + 0.5); ctx.stroke();
+      if (labels) { ctx.fillStyle = lineColor(0.42); ctx.textAlign = "right"; ctx.fillText(m[1], (metric.left || 120) - 14, m[0] - 5); ctx.textAlign = "left"; }
     });
-    // measure ticks on the outer ring
-    ctx.strokeStyle = lineColor(0.22); ctx.lineWidth = 1;
-    for (var d = 0; d < 360; d += 3) {
-      var a = d * Math.PI / 180, len = d % 15 === 0 ? 12 : 5;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * (R + 4), cy + Math.sin(a) * (R + 4));
-      ctx.lineTo(cx + Math.cos(a) * (R + 4 + len), cy + Math.sin(a) * (R + 4 + len));
-      ctx.stroke();
-    }
-    // colored arcs
-    ARCS.forEach(function (A) {
-      var a0 = A.a + A.sp * time;
-      ctx.strokeStyle = A.c; ctx.lineWidth = 2; ctx.globalAlpha = 0.7;
-      ctx.shadowColor = A.c; ctx.shadowBlur = 8;
-      ctx.beginPath(); ctx.arc(cx, cy, R * A.r, a0, a0 + A.len); ctx.stroke();
-      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-      ctx.fillStyle = A.c;
-      ctx.beginPath(); ctx.arc(cx + Math.cos(a0 + A.len) * R * A.r, cy + Math.sin(a0 + A.len) * R * A.r, 4, 0, Math.PI * 2); ctx.fill();
+    // Bezier curves with square anchors and round-ended handles
+    var amp = Math.min(cw, ch) * 0.02, sc = Math.min(cw, ch * 1.4);
+    CURVES.forEach(function (K) {
+      var q = [];
+      for (var i = 0; i < 4; i++) {
+        var x = K.p[i * 2] * cw + Math.sin(time * 0.35 + K.ph + i) * amp;
+        var y = K.p[i * 2 + 1] * ch + Math.cos(time * 0.3 + K.ph * 1.3 + i) * amp;
+        q.push([x, y]);
+      }
+      ctx.strokeStyle = K.c; ctx.lineWidth = 2; ctx.globalAlpha = 0.85;
+      ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.bezierCurveTo(q[1][0], q[1][1], q[2][0], q[2][1], q[3][0], q[3][1]); ctx.stroke();
+      ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.moveTo(q[3][0], q[3][1]); ctx.lineTo(q[2][0], q[2][1]); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = K.c;
+      [1, 2].forEach(function (i) { ctx.beginPath(); ctx.arc(q[i][0], q[i][1], 3.5, 0, Math.PI * 2); ctx.fill(); });
+      [0, 3].forEach(function (i) { ctx.fillRect(q[i][0] - 4.5, q[i][1] - 4.5, 9, 9); });
     });
-    // small dots
-    ctx.fillStyle = lineColor(0.35);
-    for (var q = 0; q < 14; q++) {
-      var qa = q * 0.9 + time * 0.01, qr = R * (0.45 + (q % 5) * 0.11);
-      ctx.beginPath(); ctx.arc(cx + Math.cos(qa) * qr, cy + Math.sin(qa) * qr, 1.6, 0, Math.PI * 2); ctx.fill();
-    }
+    void sc;
   }
   function drawStatic() { if (ctx && cw) draw(reduce ? 0 : (performance.now() - t0) / 1000); }
   function loop(now) {
@@ -272,6 +230,8 @@
     if (!canvas) return;
     resize();
     window.addEventListener("resize", resize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+    new MutationObserver(drawStatic).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; setRunning(); }).observe(document.getElementById("hero"));
     }
@@ -295,7 +255,6 @@
   var copyBtn = document.getElementById("copy-btn");
   if (copyBtn) copyBtn.addEventListener("click", copyLink);
   initMenu();
-  initRuler();
   initHero();
   loadVersions();
 })();
