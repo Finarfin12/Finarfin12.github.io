@@ -14,6 +14,7 @@ Unified entry page for two offline desktop creative tools by Finarfin12:
 - **02 / Tool list:** Eight dense cells (four per app) separated by thin lines, each with a full-width screenshot, a stacked icon, a two-color name, live release badges, and platform chips.
 - **03 / Principles:** Six shared standards covering offline workflow, no subscriptions, MIT open source, SHA-256 checksums, EN/ID support, and bring-your-own AI key.
 - **04 / Flow:** A three-step path from sketch to font.
+- **Wording:** the hero line and the offline principle say "font projects" and name TTF and WOFF2 for Aksera; the word "UFO" no longer appears in the page text.
 - **Closing and footer:** Direct links to both landing pages, download sections, changelogs, and GitHub issues.
 
 ## Design
