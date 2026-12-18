@@ -5,7 +5,7 @@
   var THEME_KEY = "finstools-theme";
   var CACHE_KEY = "finstools-release-v1";
   var CACHE_TTL_MS = 15 * 60 * 1000;
-  var FALLBACK = { trasea: "v1.11.0", aksera: "v0.6.5" };
+  var FALLBACK = { trasea: "v1.11.0", aksera: "v0.6.6" };
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var currentLang = "en";
@@ -152,12 +152,49 @@
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
   var cw = 0, ch = 0, dpr = 1, running = false, visible = true, raf = 0, t0 = performance.now();
   var metric = { cap: 0, xh: 0, base: 0 };
-  var CURVES = [
-    { c: "#6d8cff", p: [0.03, 0.74, 0.18, 0.22, 0.33, 0.98, 0.47, 0.54], ph: 0.0 },
-    { c: "#D946A8", p: [0.97, 0.30, 0.84, 0.86, 0.70, 0.08, 0.55, 0.58], ph: 1.7 },
-    { c: "#F97316", p: [0.07, 0.20, 0.20, 0.52, 0.29, 0.06, 0.41, 0.32], ph: 3.1 },
-    { c: "#16A34A", p: [0.94, 0.88, 0.80, 0.62, 0.67, 1.00, 0.59, 0.80], ph: 4.4 }
-  ];
+  var TALL = [0.30, 0.13, 1.00, 0.36, 0.00, 0.62, 0.66, 0.86];
+  var FLAT = [0.12, 0.62, 0.36, 0.15, 0.64, 1.00, 0.88, 0.42];
+  var COLORS = ["#6d8cff", "#D946A8"];
+  var tiles = [].slice.call(document.querySelectorAll(".tl"));
+  var zone = { l: 0, r: 0, t: 0, b: 0 };
+  var curves = [];
+  function unionRect(els, cr) {
+    var u = null;
+    els.forEach(function (e) {
+      if (!e) return;
+      var r;
+      if (e.tagName === "A" || e.tagName === "DIV") r = e.getBoundingClientRect();
+      else { var g = document.createRange(); g.selectNodeContents(e); r = g.getBoundingClientRect(); }
+      if (!r.width) return;
+      u = u ? { l: Math.min(u.l, r.left), r: Math.max(u.r, r.right), t: Math.min(u.t, r.top), b: Math.max(u.b, r.bottom) } : { l: r.left, r: r.right, t: r.top, b: r.bottom };
+    });
+    return u && { l: u.l - cr.left, r: u.r - cr.left, t: u.t - cr.top, b: u.b - cr.top };
+  }
+  function buildZone() {
+    var cr = canvas.getBoundingClientRect(), hc = document.querySelector(".hero .hc");
+    if (!hc) return;
+    var els = [hc.querySelector(".wm"), hc.querySelector("h1"), hc.querySelector(".lead"), hc.querySelector(".meta")];
+    var btns = hc.querySelectorAll(".btn"), u = unionRect(els, cr), bu = unionRect([].slice.call(btns), cr);
+    if (!u) return;
+    if (bu) { u.l = Math.min(u.l, bu.l); u.r = Math.max(u.r, bu.r); u.t = Math.min(u.t, bu.t); u.b = Math.max(u.b, bu.b); }
+    var pad = 24;
+    if (cw >= 768 && metric.left) u.l = Math.min(u.l, metric.left - 14 - 80);
+    zone = { l: u.l - pad, r: u.r + pad, t: u.t - pad, b: u.b + pad };
+    var rects;
+    if (cw >= 1100) {
+      // one upright curve on each side of the text, mirrored
+      var w = Math.min(zone.l, 320), gap = (zone.l - w) / 2, rw = Math.min(cw - zone.r, 320), rg = (cw - zone.r - rw) / 2;
+      rects = [{ x: gap, y: 0, w: w, h: ch, p: TALL }, { x: zone.r + rg, y: 0, w: rw, h: ch, p: TALL, flip: true }];
+    } else {
+      // one flat curve above the text, one below
+      var bh = Math.min(ch - zone.b, 170);
+      rects = [{ x: 0, y: 0, w: cw, h: zone.t, p: FLAT }, { x: 0, y: zone.b, w: cw, h: bh, p: FLAT, flip: true }];
+    }
+    curves = rects.map(function (R, i) {
+      return { c: COLORS[i], R: R, ph: i * 1.7, on: R.w >= 120 && R.h >= 70, tiles: tiles.slice(i * 4, i * 4 + 4) };
+    });
+    curves.forEach(function (K) { K.tiles.forEach(function (t) { t.style.display = K.on ? "" : "none"; }); });
+  }
   function measure() {
     var f = document.querySelector(".wm-f");
     if (!f || !canvas) return;
@@ -174,6 +211,7 @@
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
     measure();
+    buildZone();
     drawStatic();
   }
   function lineColor(a) {
@@ -194,24 +232,33 @@
       ctx.beginPath(); ctx.moveTo(0, Math.round(m[0]) + 0.5); ctx.lineTo(cw, Math.round(m[0]) + 0.5); ctx.stroke();
       if (labels) { ctx.fillStyle = lineColor(0.42); ctx.textAlign = "right"; ctx.fillText(m[1], (metric.left || 120) - 14, m[0] - 5); ctx.textAlign = "left"; }
     });
-    // Bezier curves with square anchors and round-ended handles
-    var amp = Math.min(cw, ch) * 0.02, sc = Math.min(cw, ch * 1.4);
-    CURVES.forEach(function (K) {
-      var q = [];
+    // Bezier curves that carry the tool icons
+    drawCurves(time);
+  }
+  function bez(q, t, k) {
+    var u = 1 - t;
+    return u * u * u * q[0][k] + 3 * u * u * t * q[1][k] + 3 * u * t * t * q[2][k] + t * t * t * q[3][k];
+  }
+  function drawCurves(time) {
+    curves.forEach(function (K) {
+      if (!K.on) return;
+      var R = K.R, q = [], amp = Math.min(R.w, R.h) * 0.03;
       for (var i = 0; i < 4; i++) {
-        var x = K.p[i * 2] * cw + Math.sin(time * 0.35 + K.ph + i) * amp;
-        var y = K.p[i * 2 + 1] * ch + Math.cos(time * 0.3 + K.ph * 1.3 + i) * amp;
-        q.push([x, y]);
+        var px = R.flip ? 1 - R.p[i * 2] : R.p[i * 2];
+        var x = R.x + px * R.w + Math.sin(time * 0.35 + K.ph + i) * amp;
+        var y = R.y + R.p[i * 2 + 1] * R.h + Math.cos(time * 0.3 + K.ph + i) * amp;
+        q.push([Math.max(R.x + 6, Math.min(R.x + R.w - 6, x)), Math.max(R.y + 6, Math.min(R.y + R.h - 6, y))]);
       }
       ctx.strokeStyle = K.c; ctx.lineWidth = 2; ctx.globalAlpha = 0.85;
       ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.bezierCurveTo(q[1][0], q[1][1], q[2][0], q[2][1], q[3][0], q[3][1]); ctx.stroke();
       ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.moveTo(q[3][0], q[3][1]); ctx.lineTo(q[2][0], q[2][1]); ctx.stroke();
       ctx.globalAlpha = 1; ctx.fillStyle = K.c;
-      [1, 2].forEach(function (i) { ctx.beginPath(); ctx.arc(q[i][0], q[i][1], 3.5, 0, Math.PI * 2); ctx.fill(); });
-      [0, 3].forEach(function (i) { ctx.fillRect(q[i][0] - 4.5, q[i][1] - 4.5, 9, 9); });
+      [1, 2].forEach(function (n) { ctx.beginPath(); ctx.arc(q[n][0], q[n][1], 3.5, 0, Math.PI * 2); ctx.fill(); });
+      K.tiles.forEach(function (t, n) {
+        t.style.transform = "translate(" + bez(q, n / 3, 0).toFixed(2) + "px," + bez(q, n / 3, 1).toFixed(2) + "px)";
+      });
     });
-    void sc;
   }
   function drawStatic() { if (ctx && cw) draw(reduce ? 0 : (performance.now() - t0) / 1000); }
   function loop(now) {

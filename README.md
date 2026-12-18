@@ -9,7 +9,7 @@ Unified entry page for two offline desktop creative tools by Finarfin12:
 
 ## Page Sections
 
-- **Hero:** A wide FINSTOOLS wordmark over slow-moving cubic Bezier curves with square anchor points and handles, thin font-metric lines (cap height, x-height, baseline) behind the wordmark, and floating feature icon tiles.
+- **Hero:** A wide FINSTOOLS wordmark with thin font-metric lines (cap height, x-height, baseline), framed by two slow-moving cubic Bezier curves. One curve carries the Trasea icons and the other carries the Aksera icons. The curves stay clear of the text and buttons at every width.
 - **01 / Two apps:** App tiles, a grid of 12 feature icons, direct buttons, and a share row (copy link, X, Reddit, Bluesky, LinkedIn).
 - **02 / Tool list:** Eight dense cells (four per app) separated by thin lines, each with a full-width screenshot, a stacked icon, a two-color name, live release badges, and platform chips.
 - **03 / Principles:** Six shared standards covering offline workflow, no subscriptions, MIT open source, SHA-256 checksums, EN/ID support, and bring-your-own AI key.

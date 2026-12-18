@@ -9,7 +9,7 @@ Halaman depan terpadu untuk dua alat kreatif desktop offline karya Finarfin12:
 
 ## Isi Halaman
 
-- **Hero:** Wordmark FINSTOOLS yang lebar di atas kurva Bezier kubik yang bergerak pelan, lengkap dengan titik jangkar kotak dan handle, garis metrik huruf tipis (cap height, x-height, baseline) di belakang wordmark, dan ubin ikon fitur yang melayang.
+- **Hero:** Wordmark FINSTOOLS yang lebar dengan garis metrik huruf tipis (cap height, x-height, baseline), diapit dua kurva Bezier kubik yang bergerak pelan. Satu kurva membawa ikon Trasea, satu lagi membawa ikon Aksera. Kurva tidak menyentuh teks dan tombol di semua lebar layar.
 - **01 / Dua aplikasi:** Ubin aplikasi, grid 12 ikon fitur, tombol langsung, dan baris bagikan (salin tautan, X, Reddit, Bluesky, LinkedIn).
 - **02 / Daftar alat:** Delapan sel padat (empat per aplikasi) dipisah garis tipis, masing-masing dengan screenshot selebar sel, ikon bertumpuk, nama dua warna, badge versi rilis, dan chip platform.
 - **03 / Prinsip:** Enam standar bersama tentang kerja offline, tanpa langganan, open source MIT, verifikasi SHA-256, dwibahasa EN/ID, serta kunci API AI sendiri.

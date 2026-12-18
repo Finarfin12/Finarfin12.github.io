@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://finarfin12.github.io/img/og.png">
 <link rel="preload" href="fonts/Archivo-vf.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/GeistMono-vf.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3.2">
+<link rel="stylesheet" href="styles.css?v=3.4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"finstools","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Trasea","applicationCategory":"DesignApplication","operatingSystem":"Windows, macOS","url":"https://finarfin12.github.io/trasea/","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Aksera","applicationCategory":"DesignApplication","operatingSystem":"Windows","url":"https://finarfin12.github.io/aksera/","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}]}</script>
 </head>
 <body>
@@ -53,20 +53,20 @@
 <section class="hero" id="hero">
 <canvas id="bez" aria-hidden="true"></canvas>
 <div class="tiles" aria-hidden="true">
-<img class="tl t1" src="img/trasea-icon.svg" width="104" height="104" alt="" style="--g:#6d8cff">
-<img class="tl t2" src="img/icons/trasea-color.svg" width="82" height="82" alt="" style="--g:#F97316">
-<img class="tl t3" src="img/icons/aksera-kerning.svg" width="82" height="82" alt="" style="--g:#D946A8">
-<img class="tl t4" src="img/aksera-icon.png" width="100" height="100" alt="" style="--g:#2B6BFF">
-<img class="tl t5" src="img/icons/trasea-diecut.svg" width="104" height="104" alt="" style="--g:#E5484D">
-<img class="tl t6" src="img/icons/aksera-export.svg" width="68" height="68" alt="" style="--g:#6D4AFF">
-<img class="tl t7" src="img/icons/trasea-audit.svg" width="88" height="88" alt="" style="--g:#16A34A">
-<img class="tl t8" src="img/icons/aksera-draw.svg" width="88" height="88" alt="" style="--g:#2B6BFF">
+<a class="tl app" href="/trasea/" tabindex="-1"><img src="img/trasea-icon.svg" width="84" height="84" alt=""><span>Trasea</span></a>
+<a class="tl" href="/trasea/" tabindex="-1"><img src="img/icons/trasea-trace.svg" width="84" height="84" alt=""><span data-i18n="f_trace"></span></a>
+<a class="tl" href="/trasea/" tabindex="-1"><img src="img/icons/trasea-node.svg" width="84" height="84" alt=""><span data-i18n="f_node"></span></a>
+<a class="tl" href="/trasea/" tabindex="-1"><img src="img/icons/trasea-color.svg" width="84" height="84" alt=""><span data-i18n="f_color"></span></a>
+<a class="tl app" href="/aksera/" tabindex="-1"><img src="img/aksera-icon.png" width="84" height="84" alt=""><span>Aksera</span></a>
+<a class="tl" href="/aksera/" tabindex="-1"><img src="img/icons/aksera-draw.svg" width="84" height="84" alt=""><span data-i18n="f_draw"></span></a>
+<a class="tl" href="/aksera/" tabindex="-1"><img src="img/icons/aksera-kerning.svg" width="84" height="84" alt=""><span data-i18n="f_kern"></span></a>
+<a class="tl" href="/aksera/" tabindex="-1"><img src="img/icons/aksera-export.svg" width="84" height="84" alt=""><span data-i18n="f_export"></span></a>
 </div>
 <div class="hc">
 <p class="wm" aria-hidden="true"><svg class="wm-f" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H64V17H20V40H54V57H20V100H0Z" fill="url(#wmg)"/><rect x="50" y="3" width="11" height="11" fill="#6d8cff"/><defs><linearGradient id="wmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wf0)"/><stop offset="1" style="stop-color:var(--wf1)"/></linearGradient></defs></svg><span class="wm-t">INSTOOLS</span></p>
 <h1 data-i18n="hero_title">Creative tools that run offline.</h1>
 <p class="lead" data-i18n="hero_sub"></p>
-<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
 <p class="meta" data-i18n="hero_meta"></p>
 </div>
 </section>
@@ -77,7 +77,7 @@
 <div class="l">
 <h2><span data-i18n="s1_h_a"></span> <span class="acc" data-i18n="s1_h_b"></span></h2>
 <p class="lead2" data-i18n="s1_p"></p>
-<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
 <p class="meta" data-i18n="s1_meta"></p>
 <div class="share"><span class="meta" data-i18n="share_label"></span>
 <button class="sb" id="copy-btn" type="button"><span data-i18n="share_copy"></span></button>
@@ -131,7 +131,7 @@
 <a class="shot" href="/aksera/" tabindex="-1" aria-hidden="true"><img src="img/shots/aksera-main.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="aksera_main_alt"></a>
 <div class="cb"><img class="ico" src="img/aksera-icon.png" width="72" height="72" loading="lazy" decoding="async" alt="">
 <h3 class="nm">Aks<span class="acc">era</span></h3><p class="ds" data-i18n="aksera_desc"></p>
-<div class="chips"><span class="chip aksera-ver-text">v0.6.5</span><span class="chip"><span data-i18n="chip_aksera_os"></span></span><span class="chip"><span data-i18n="chip_mit"></span></span></div>
+<div class="chips"><span class="chip aksera-ver-text">v0.6.6</span><span class="chip"><span data-i18n="chip_aksera_os"></span></span><span class="chip"><span data-i18n="chip_mit"></span></span></div>
 <a class="lk" href="/aksera/"><span data-i18n="link_aksera"></span></a></div></article>
 <article class="cell aksera" style="--c:#F59E0B">
 <div class="ch"><span class="num">02.1</span><span class="cat" data-i18n="check_cat"></span></div>
@@ -176,14 +176,14 @@
 <div class="two f4">
 <div class="l"><h2><span data-i18n="s4_h_a"></span> <em data-i18n="s4_h_b"></em></h2>
 <p class="lead2" data-i18n="s4_p"></p>
-<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div></div>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div></div>
 <ol class="steps"><li><span class="num2">01</span><div><h3 data-i18n="st1_t"></h3><p data-i18n="st1_d"></p></div></li><li><span class="num2">02</span><div><h3 data-i18n="st2_t"></h3><p data-i18n="st2_d"></p></div></li><li><span class="num2">03</span><div><h3 data-i18n="st3_t"></h3><p data-i18n="st3_d"></p></div></li></ol>
 </div>
 </section>
 
 <section class="sec close" id="start">
 <h2><span data-i18n="closing_a"></span> <span class="acc" data-i18n="closing_b"></span></h2>
-<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12L12 4M5.500 4H12v6.500" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
 </section>
 </div>
 </main>
@@ -198,7 +198,7 @@
 <div class="fb"><span data-i18n="ft_copy"></span><span data-i18n="ft_mit"></span></div>
 </footer>
 </div>
-<script src="i18n.js?v=3.2"></script>
-<script src="app.js?v=3.2"></script>
+<script src="i18n.js?v=3.4"></script>
+<script src="app.js?v=3.4"></script>
 </body>
 </html>
