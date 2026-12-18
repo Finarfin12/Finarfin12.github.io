@@ -1,334 +1,206 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>finstools: Trasea and Aksera</title>
-  <meta name="description" content="Two offline desktop creative tools by Finarfin12: Trasea for raster-to-vector tracing and Aksera for font creation.">
-  <link rel="canonical" href="https://finarfin12.github.io/">
-  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-touch-icon.png">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://finarfin12.github.io/">
-  <meta property="og:title" content="finstools: Trasea and Aksera">
-  <meta property="og:description" content="Two offline desktop creative tools by Finarfin12: Trasea for raster-to-vector tracing and Aksera for font creation.">
-  <meta property="og:image" content="https://finarfin12.github.io/img/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="finstools: Trasea and Aksera">
-  <meta name="twitter:description" content="Two offline desktop creative tools by Finarfin12: Trasea for raster-to-vector tracing and Aksera for font creation.">
-  <meta name="twitter:image" content="https://finarfin12.github.io/img/og.png">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "finstools",
-    "url": "https://finarfin12.github.io/",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "SoftwareApplication",
-          "name": "Trasea",
-          "operatingSystem": "Windows 10, Windows 11, macOS",
-          "applicationCategory": "DesignApplication",
-          "license": "https://opensource.org/license/mit",
-          "url": "https://finarfin12.github.io/trasea/"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "SoftwareApplication",
-          "name": "Aksera",
-          "operatingSystem": "Windows 10, Windows 11",
-          "applicationCategory": "DesignApplication",
-          "license": "https://opensource.org/license/mit",
-          "url": "https://finarfin12.github.io/aksera/"
-        }
-      }
-    ]
-  }
-  </script>
-  <link rel="stylesheet" href="./styles.css?v=2.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("finstools-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>finstools: Trasea and Aksera</title>
+<meta name="description" content="Two offline desktop creative tools by Finarfin12: Trasea for raster-to-vector tracing and Aksera for font creation.">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://finarfin12.github.io/">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="finstools">
+<meta property="og:title" content="finstools: Trasea and Aksera">
+<meta property="og:description" content="Two offline desktop creative tools by Finarfin12: Trasea for raster-to-vector tracing and Aksera for font creation.">
+<meta property="og:url" content="https://finarfin12.github.io/">
+<meta property="og:image" content="https://finarfin12.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="finstools: Trasea and Aksera">
+<meta name="twitter:description" content="Two offline desktop creative tools by Finarfin12: Trasea for raster-to-vector tracing and Aksera for font creation.">
+<meta name="twitter:image" content="https://finarfin12.github.io/img/og.png">
+<link rel="preload" href="fonts/Archivo-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=3.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"finstools","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Trasea","applicationCategory":"DesignApplication","operatingSystem":"Windows, macOS","url":"https://finarfin12.github.io/trasea/","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Aksera","applicationCategory":"DesignApplication","operatingSystem":"Windows","url":"https://finarfin12.github.io/aksera/","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}]}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<header class="nav" id="top">
+<a class="logo" href="#top" aria-label="finstools"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h14v4H9.500v4H16v4H9.500v6H5z" fill="currentColor"/><rect x="16.500" y="3" width="4" height="4" fill="#6d8cff"/></svg></a>
+<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks" data-i18n-aria="menu_aria"><span></span><span></span><span></span></button>
+<nav class="links" id="navlinks" aria-label="Main">
+<a class="nl on" href="#top" data-i18n="nav_home"></a>
+<a class="nl" href="#apps" data-i18n="nav_tools"></a>
+<a class="nl" href="#principles" data-i18n="nav_principles"></a>
+<a class="nl" href="#flow" data-i18n="nav_flow"></a>
+<span class="sep" aria-hidden="true"></span>
+<a class="nl" href="/trasea/" data-i18n="nav_trasea"></a>
+<a class="nl" href="/aksera/" data-i18n="nav_aksera"></a>
+</nav>
+<div class="tools">
+<button class="nb" id="lang-btn" type="button" data-i18n="lang_btn">ID</button>
+<a class="nb ic" href="https://github.com/Finarfin12" data-i18n-aria="gh_aria" aria-label="GitHub profile"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 00-2.530 15.600c.400.070.550-.170.550-.380v-1.400c-2.230.480-2.700-1.070-2.700-1.070-.360-.920-.890-1.170-.890-1.170-.730-.500.050-.490.050-.490.800.060 1.230.830 1.230.830.710 1.220 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 014 0c1.530-1.030 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.280.820 2.150 0 3.070-1.870 3.750-3.650 3.940.290.250.540.730.540 1.480v2.200c0 .210.150.460.550.380A8 8 0 008 .2z"/></svg></a>
+<button class="nb ic" id="theme-btn" type="button" data-i18n-aria="theme_aria" aria-label="Toggle light and dark theme"><svg class="i-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.400 1.400M11.600 11.600L13 13M3 13l1.400-1.400M11.600 4.400L13 3" stroke="currentColor" stroke-width="1.5"/></svg><svg class="i-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 9.500A5.500 5.500 0 016.500 3a5.500 5.500 0 106.500 6.500z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<a class="dlb" href="#tools"><span data-i18n="nav_download"></span></a>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="hero">
+<canvas id="spiral" aria-hidden="true"></canvas>
+<div class="tiles" aria-hidden="true">
+<img class="tl t1" src="img/trasea-icon.svg" width="104" height="104" alt="" style="--g:#6d8cff">
+<img class="tl t2" src="img/icons/trasea-color.svg" width="82" height="82" alt="" style="--g:#F97316">
+<img class="tl t3" src="img/icons/aksera-kerning.svg" width="82" height="82" alt="" style="--g:#D946A8">
+<img class="tl t4" src="img/aksera-icon.png" width="100" height="100" alt="" style="--g:#2B6BFF">
+<img class="tl t5" src="img/icons/trasea-diecut.svg" width="104" height="104" alt="" style="--g:#E5484D">
+<img class="tl t6" src="img/icons/aksera-export.svg" width="68" height="68" alt="" style="--g:#6D4AFF">
+<img class="tl t7" src="img/icons/trasea-audit.svg" width="88" height="88" alt="" style="--g:#16A34A">
+<img class="tl t8" src="img/icons/aksera-draw.svg" width="88" height="88" alt="" style="--g:#2B6BFF">
+</div>
+<div class="hc">
+<p class="wm" aria-hidden="true"><svg class="wm-f" viewBox="0 0 92 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H64V17H20V40H54V57H20V100H0Z" fill="url(#wmg)"/><rect x="60" y="3" width="10" height="10" fill="#6d8cff"/><path d="M70 8H88" stroke="#6d8cff" stroke-width="3"/><circle cx="89" cy="8" r="3.500" fill="#fff"/><defs><linearGradient id="wmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9a9a9e"/></linearGradient></defs></svg><span class="wm-t">INSTOOLS</span></p>
+<h1 data-i18n="hero_title">Creative tools that run offline.</h1>
+<p class="lead" data-i18n="hero_sub"></p>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
+<p class="meta" data-i18n="hero_meta"></p>
+</div>
+<ol class="hidx" aria-label="Sections"><li><a href="#apps" data-i18n="idx_1"></a></li><li><a href="#tools" data-i18n="idx_2"></a></li><li><a href="#principles" data-i18n="idx_3"></a></li><li><a href="#flow" data-i18n="idx_4"></a></li><li><a href="#start" data-i18n="idx_5"></a></li></ol>
+</section>
+<div class="wrap">
+<section class="sec" id="apps">
+<div class="sh"><span data-i18n="s1_tag"></span><span data-i18n="s1_sub"></span></div>
+<div class="two">
+<div class="l">
+<h2><span data-i18n="s1_h_a"></span> <span class="acc" data-i18n="s1_h_b"></span></h2>
+<p class="lead2" data-i18n="s1_p"></p>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
+<p class="meta" data-i18n="s1_meta"></p>
+<div class="share"><span class="meta" data-i18n="share_label"></span>
+<button class="sb" id="copy-btn" type="button"><span data-i18n="share_copy"></span></button>
+<a class="sb" data-share="x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer" aria-label="Share on X" data-i18n-aria="share_x">X</a>
+<a class="sb" data-share="reddit" href="https://www.reddit.com/submit" target="_blank" rel="noopener noreferrer" data-i18n-aria="share_reddit" aria-label="Share on Reddit">Reddit</a>
+<a class="sb" data-share="bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener noreferrer" data-i18n-aria="share_bsky" aria-label="Share on Bluesky">Bluesky</a>
+<a class="sb" data-share="in" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener noreferrer" data-i18n-aria="share_in" aria-label="Share on LinkedIn">LinkedIn</a></div>
+</div>
+<div class="r"><div class="tg">
+<a class="ft big" href="/trasea/"><img src="img/trasea-icon.svg" width="96" height="96" alt=""><span>Trasea</span></a>
+<a class="ft big" href="/aksera/"><img src="img/aksera-icon.png" width="96" height="96" alt=""><span>Aksera</span></a>
+<a class="ft" href="/trasea/"><img src="img/icons/trasea-trace.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_trace"></span></a><a class="ft" href="/trasea/"><img src="img/icons/trasea-node.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_node"></span></a><a class="ft" href="/trasea/"><img src="img/icons/trasea-centerline.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_center"></span></a><a class="ft" href="/trasea/"><img src="img/icons/trasea-color.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_color"></span></a><a class="ft" href="/trasea/"><img src="img/icons/trasea-audit.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_audit"></span></a><a class="ft" href="/trasea/"><img src="img/icons/trasea-diecut.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_diecut"></span></a>
+<a class="ft" href="/aksera/"><img src="img/icons/aksera-draw.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_draw"></span></a><a class="ft" href="/aksera/"><img src="img/icons/aksera-kerning.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_kern"></span></a><a class="ft" href="/aksera/"><img src="img/icons/aksera-check.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_check"></span></a><a class="ft" href="/aksera/"><img src="img/icons/aksera-svg.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_svg"></span></a><a class="ft" href="/aksera/"><img src="img/icons/aksera-sheet.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_hand"></span></a><a class="ft" href="/aksera/"><img src="img/icons/aksera-export.svg" width="64" height="64" loading="lazy" decoding="async" alt=""><span data-i18n="f_export"></span></a>
+</div></div>
+</div>
+</section>
 
-  <header class="site-nav">
-    <nav class="nav-inner" aria-label="Main navigation">
-      <a class="wordmark" href="./" aria-label="finstools home">
-        <span class="wordmark-text">finstools<span class="wm-handle" aria-hidden="true"></span><span class="wm-node" aria-hidden="true"></span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#tools" data-i18n="nav_tools">Tools</a>
-        <a href="#principles" data-i18n="nav_principles">Principles</a>
-      </div>
-      <div class="nav-actions">
-        <button id="lang-btn" class="lang-btn" type="button" data-i18n="lang_btn" title="Switch language to Indonesian">ID</button>
-        <a class="gh-btn" href="https://github.com/Finarfin12" target="_blank" rel="noopener" aria-label="Finarfin12 on GitHub">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        </a>
-      </div>
-    </nav>
-  </header>
+<section class="sec" id="tools">
+<div class="sh"><span data-i18n="s2_tag"></span><span data-i18n="s2_sub"></span></div>
+<div class="grid">
+<article class="cell trasea appcell">
+<div class="ch"><span class="num">01</span><span class="cat" data-i18n="trasea_cat"></span></div>
+<a class="shot" href="/trasea/" tabindex="-1" aria-hidden="true"><img src="img/shots/trasea-main.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="trasea_main_alt"></a>
+<div class="cb"><img class="ico" src="img/trasea-icon.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm">Tras<span class="acc">ea</span></h3><p class="ds" data-i18n="trasea_desc"></p>
+<div class="chips"><span class="chip trasea-ver-text">v1.11.0</span><span class="chip"><span data-i18n="chip_win"></span></span><span class="chip"><span data-i18n="chip_mit"></span></span></div>
+<a class="lk" href="/trasea/"><span data-i18n="link_trasea"></span></a></div></article>
+<article class="cell trasea" style="--c:#8B5CF6">
+<div class="ch"><span class="num">01.1</span><span class="cat" data-i18n="node_cat"></span></div>
+<a class="shot" href="/trasea/" tabindex="-1" aria-hidden="true"><img src="img/shots/trasea-node.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="node_alt"></a>
+<div class="cb"><img class="ico" src="img/icons/trasea-node.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm"><span data-i18n="node_a"></span> <span class="acc"><span data-i18n="node_b"></span></span></h3><p class="ds" data-i18n="node_desc"></p>
+<div class="chips"><span class="chip">Trasea</span></div>
+<a class="lk" href="/trasea/"><span data-i18n="link_trasea"></span></a></div></article>
+<article class="cell trasea" style="--c:#F97316">
+<div class="ch"><span class="num">01.2</span><span class="cat" data-i18n="color_cat"></span></div>
+<a class="shot" href="/trasea/" tabindex="-1" aria-hidden="true"><img src="img/shots/trasea-color.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="color_alt"></a>
+<div class="cb"><img class="ico" src="img/icons/trasea-color.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm"><span data-i18n="color_a"></span> <span class="acc"><span data-i18n="color_b"></span></span></h3><p class="ds" data-i18n="color_desc"></p>
+<div class="chips"><span class="chip">Trasea</span></div>
+<a class="lk" href="/trasea/"><span data-i18n="link_trasea"></span></a></div></article>
+<article class="cell trasea" style="--c:#16A34A">
+<div class="ch"><span class="num">01.3</span><span class="cat" data-i18n="audit_cat"></span></div>
+<a class="shot" href="/trasea/" tabindex="-1" aria-hidden="true"><img src="img/shots/trasea-audit.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="audit_alt"></a>
+<div class="cb"><img class="ico" src="img/icons/trasea-audit.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm"><span data-i18n="audit_a"></span> <span class="acc"><span data-i18n="audit_b"></span></span></h3><p class="ds" data-i18n="audit_desc"></p>
+<div class="chips"><span class="chip">Trasea</span></div>
+<a class="lk" href="/trasea/"><span data-i18n="link_trasea"></span></a></div></article>
+<article class="cell aksera appcell">
+<div class="ch"><span class="num">02</span><span class="cat" data-i18n="aksera_cat"></span></div>
+<a class="shot" href="/aksera/" tabindex="-1" aria-hidden="true"><img src="img/shots/aksera-main.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="aksera_main_alt"></a>
+<div class="cb"><img class="ico" src="img/aksera-icon.png" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm">Aks<span class="acc">era</span></h3><p class="ds" data-i18n="aksera_desc"></p>
+<div class="chips"><span class="chip aksera-ver-text">v0.6.5</span><span class="chip"><span data-i18n="chip_win"></span></span><span class="chip"><span data-i18n="chip_mit"></span></span></div>
+<a class="lk" href="/aksera/"><span data-i18n="link_aksera"></span></a></div></article>
+<article class="cell aksera" style="--c:#F59E0B">
+<div class="ch"><span class="num">02.1</span><span class="cat" data-i18n="check_cat"></span></div>
+<a class="shot" href="/aksera/" tabindex="-1" aria-hidden="true"><img src="img/shots/aksera-check.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="check_alt"></a>
+<div class="cb"><img class="ico" src="img/icons/aksera-check.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm"><span data-i18n="check_a"></span> <span class="acc"><span data-i18n="check_b"></span></span></h3><p class="ds" data-i18n="check_desc"></p>
+<div class="chips"><span class="chip">Aksera</span></div>
+<a class="lk" href="/aksera/"><span data-i18n="link_aksera"></span></a></div></article>
+<article class="cell aksera" style="--c:#06B6D4">
+<div class="ch"><span class="num">02.2</span><span class="cat" data-i18n="import_cat"></span></div>
+<a class="shot" href="/aksera/" tabindex="-1" aria-hidden="true"><img src="img/shots/aksera-import.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="import_alt"></a>
+<div class="cb"><img class="ico" src="img/icons/aksera-svg.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm"><span data-i18n="import_a"></span> <span class="acc"><span data-i18n="import_b"></span></span></h3><p class="ds" data-i18n="import_desc"></p>
+<div class="chips"><span class="chip">Aksera</span></div>
+<a class="lk" href="/aksera/"><span data-i18n="link_aksera"></span></a></div></article>
+<article class="cell aksera" style="--c:#6D4AFF">
+<div class="ch"><span class="num">02.3</span><span class="cat" data-i18n="easy_cat"></span></div>
+<a class="shot" href="/aksera/" tabindex="-1" aria-hidden="true"><img src="img/shots/aksera-easypro.webp" width="800" height="500" loading="lazy" decoding="async" alt="" data-i18n-alt="easy_alt"></a>
+<div class="cb"><img class="ico" src="img/icons/aksera-export.svg" width="72" height="72" loading="lazy" decoding="async" alt="">
+<h3 class="nm"><span data-i18n="easy_a"></span> <span class="acc"><span data-i18n="easy_b"></span></span></h3><p class="ds" data-i18n="easy_desc"></p>
+<div class="chips"><span class="chip">Aksera</span></div>
+<a class="lk" href="/aksera/"><span data-i18n="link_aksera"></span></a></div></article>
+<div class="cell wide"><div class="cw"><h3 class="nm"><span data-i18n="code_a"></span> <span class="acc" data-i18n="code_b"></span></h3><p class="ds" data-i18n="code_p"></p></div><a class="btn pri" href="https://github.com/Finarfin12"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 00-2.530 15.600c.400.070.550-.170.550-.380v-1.400c-2.230.480-2.700-1.070-2.700-1.070-.360-.920-.890-1.170-.890-1.170-.730-.500.050-.490.050-.490.800.060 1.230.830 1.230.830.710 1.220 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 014 0c1.530-1.030 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.280.820 2.150 0 3.070-1.870 3.750-3.650 3.940.290.250.540.730.540 1.480v2.200c0 .210.150.460.550.380A8 8 0 008 .2z"/></svg><span data-i18n="code_btn"></span></a></div>
+</div>
+</section>
 
-  <main id="main" class="frame">
-    <section class="band hero">
-      <div class="hero-center">
-        <span class="mono-label" data-i18n="nav_kicker">OFFLINE DESKTOP TOOLS</span>
-        <h1 data-i18n="hero_title">Two offline tools for people who make things.</h1>
-        <p class="hero-sub" data-i18n="hero_sub">Trasea turns raster artwork into clean cut-ready vectors. Aksera builds UFO 3, TTF, and WOFF2 fonts on Windows.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="/trasea/" data-i18n="trasea_open">Open Trasea</a>
-          <a class="btn btn-outline" href="/aksera/" data-i18n="aksera_open">Open Aksera</a>
-        </div>
-        <p class="mono-label hero-meta" data-i18n="hero_meta">WINDOWS · MACOS · OPEN SOURCE MIT · NO SUBSCRIPTIONS</p>
-      </div>
+<section class="sec" id="principles">
+<div class="sh"><span data-i18n="s3_tag"></span><span data-i18n="s3_sub"></span></div>
+<div class="ph3"><h2><span data-i18n="s3_h_a"></span> <span class="acc" data-i18n="s3_h_b"></span></h2></div>
+<div class="pgrid">
+<article class="pc"><div class="ph"><svg class="pi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M4 12h16M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num2">01</span></div><h3 data-i18n="p1_title"></h3><p data-i18n="p1_desc"></p></article>
+<article class="pc"><div class="ph"><svg class="pi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num2">02</span></div><h3 data-i18n="p2_title"></h3><p data-i18n="p2_desc"></p></article>
+<article class="pc"><div class="ph"><svg class="pi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num2">03</span></div><h3 data-i18n="p3_title"></h3><p data-i18n="p3_desc"></p></article>
+<article class="pc"><div class="ph"><svg class="pi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z M8.500 12l2.500 2.500 4.500-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num2">04</span></div><h3 data-i18n="p4_title"></h3><p data-i18n="p4_desc"></p></article>
+<article class="pc"><div class="ph"><svg class="pi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 5h18v14H3z M3 10h18 M8 14h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num2">05</span></div><h3 data-i18n="p5_title"></h3><p data-i18n="p5_desc"></p></article>
+<article class="pc"><div class="ph"><svg class="pi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 14a4 4 0 114 4 M11 18l9-9 M16 9l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num2">06</span></div><h3 data-i18n="p6_title"></h3><p data-i18n="p6_desc"></p></article>
+</div>
+</section>
 
-      <div class="hero-showcase">
-        <a class="window win-trasea" href="/trasea/">
-          <div class="window-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title">Trasea <span class="trasea-ver-text">v1.11.0</span></span>
-          </div>
-          <div class="window-body">
-            <img src="./img/shots/trasea-main.webp" width="1600" height="1000" fetchpriority="high" decoding="async" data-i18n-alt="trasea_main_alt" alt="Trasea desktop app showing split Original and Vector tracing view in dark mode">
-          </div>
-          <img class="window-icon" src="./img/trasea-icon.svg" alt="" width="64" height="64">
-        </a>
+<section class="sec band" id="flow">
+<div class="sh"><span data-i18n="s4_tag"></span><span data-i18n="s4_sub"></span></div>
+<div class="two f4">
+<div class="l"><h2><span data-i18n="s4_h_a"></span> <em data-i18n="s4_h_b"></em></h2>
+<p class="lead2" data-i18n="s4_p"></p>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div></div>
+<ol class="steps"><li><span class="num2">01</span><div><h3 data-i18n="st1_t"></h3><p data-i18n="st1_d"></p></div></li><li><span class="num2">02</span><div><h3 data-i18n="st2_t"></h3><p data-i18n="st2_d"></p></div></li><li><span class="num2">03</span><div><h3 data-i18n="st3_t"></h3><p data-i18n="st3_d"></p></div></li></ol>
+</div>
+</section>
 
-        <a class="window win-aksera" href="/aksera/">
-          <div class="window-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title">Aksera <span class="aksera-ver-text">v0.6.5</span></span>
-          </div>
-          <div class="window-body">
-            <img src="./img/shots/aksera-main.webp" width="1600" height="1000" fetchpriority="high" decoding="async" data-i18n-alt="aksera_main_alt" alt="Aksera desktop app showing glyph editor with metric lines and geometry check panel">
-          </div>
-          <img class="window-icon" src="./img/aksera-icon.png" alt="" width="64" height="64">
-        </a>
-      </div>
-    </section>
-
-    <section id="tools" class="band">
-      <div class="band-head">
-        <span class="mono-label" data-i18n="s1_tag">01 / TOOLS</span>
-        <span class="mono-label" data-i18n="s1_sub">APP SHOWCASE</span>
-      </div>
-
-      <div class="tools-stack">
-        <a class="tool trasea" href="/trasea/">
-          <div class="tool-media">
-            <div class="tool-shot">
-              <img src="./img/shots/trasea-main.webp" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="trasea_main_alt" alt="Trasea desktop app showing split Original and Vector tracing view in dark mode">
-              <img class="tool-icon" src="./img/trasea-icon.svg" alt="" width="64" height="64">
-            </div>
-            <div class="thumb-strip">
-              <figure>
-                <img src="./img/shots/trasea-thumb-node.webp" width="640" height="400" loading="lazy" data-i18n-alt="trasea_t1_alt" alt="Node editing and vector comparison in Trasea">
-                <figcaption data-i18n="trasea_t1_cap">Node edit</figcaption>
-              </figure>
-              <figure>
-                <img src="./img/shots/trasea-thumb-color.webp" width="640" height="400" loading="lazy" data-i18n-alt="trasea_t2_alt" alt="Color wheel and microstock readiness in Trasea">
-                <figcaption data-i18n="trasea_t2_cap">Color wheel</figcaption>
-              </figure>
-              <figure>
-                <img src="./img/shots/trasea-thumb-audit.webp" width="640" height="400" loading="lazy" data-i18n-alt="trasea_t3_alt" alt="Pre-flight vector audit panel in Trasea">
-                <figcaption data-i18n="trasea_t3_cap">Vector audit</figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="tool-info">
-            <div>
-              <div class="tool-meta-row">
-                <span class="tool-num">01</span>
-                <span class="mono-label tool-cat" data-i18n="trasea_cat">IMAGE VECTORIZATION</span>
-                <span id="trasea-ver" class="ver-badge">v1.11.0</span>
-              </div>
-              <h2 class="tool-name">Trasea</h2>
-              <p class="tool-desc" data-i18n="trasea_desc">Turn logos, stickers, and sketches into clean SVG, CMYK/Spot PDF, EPS, and AutoCAD DXF. Works locally on Windows and macOS with node editing, palettes, and pre-flight audits.</p>
-              <ul class="tool-bullets">
-                <li data-i18n="trasea_b1">Offline local tracing plus optional BYOK AI engines</li>
-                <li data-i18n="trasea_b2">Direct node editing, simplify brush, and centerline mode</li>
-                <li data-i18n="trasea_b3">CMYK/Spot PDF, PostScript Level 2 EPS, and DXF AC1009</li>
-                <li data-i18n="trasea_b4">Built-in vector audit, die-cut contours, and mockups</li>
-              </ul>
-            </div>
-            <div class="tool-foot">
-              <div class="chips">
-                <span class="chip">Windows</span>
-                <span class="chip">macOS</span>
-              </div>
-              <span class="tool-link" data-i18n="trasea_link">Open Trasea →</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tool aksera" href="/aksera/">
-          <div class="tool-media">
-            <div class="tool-shot">
-              <img src="./img/shots/aksera-main.webp" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="aksera_main_alt" alt="Aksera desktop app showing glyph editor with metric lines and geometry check panel">
-              <img class="tool-icon" src="./img/aksera-icon.png" alt="" width="64" height="64">
-            </div>
-            <div class="thumb-strip">
-              <figure>
-                <img src="./img/shots/aksera-thumb-check.webp" width="640" height="400" loading="lazy" data-i18n-alt="aksera_t1_alt" alt="C1 to C9 geometry checks in Aksera">
-                <figcaption data-i18n="aksera_t1_cap">C1-C9 check</figcaption>
-              </figure>
-              <figure>
-                <img src="./img/shots/aksera-thumb-import.webp" width="640" height="400" loading="lazy" data-i18n-alt="aksera_t2_alt" alt="SVG glyph import preview in Aksera">
-                <figcaption data-i18n="aksera_t2_cap">SVG import</figcaption>
-              </figure>
-              <figure>
-                <img src="./img/shots/aksera-thumb-settings.webp" width="640" height="400" loading="lazy" data-i18n-alt="aksera_t3_alt" alt="Bilingual Easy and Pro mode settings in Aksera">
-                <figcaption data-i18n="aksera_t3_cap">Easy &amp; Pro</figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="tool-info">
-            <div>
-              <div class="tool-meta-row">
-                <span class="tool-num">02</span>
-                <span class="mono-label tool-cat" data-i18n="aksera_cat">FONT EDITOR</span>
-                <span id="aksera-ver" class="ver-badge">v0.6.5</span>
-              </div>
-              <h2 class="tool-name">Aksera</h2>
-              <p class="tool-desc" data-i18n="aksera_desc">Draw cubic Bezier letters on Windows with live metric lines and kerning preview. Import SVG or handwriting sheets, run geometry checks, and export TTF and WOFF2 fonts.</p>
-              <ul class="tool-bullets">
-                <li data-i18n="aksera_b1">UFO 3 project workspace with live preview strip</li>
-                <li data-i18n="aksera_b2">C1 to C9 geometry checks with one-click fixes</li>
-                <li data-i18n="aksera_b3">SVG and handwriting sheet import into glyphs</li>
-                <li data-i18n="aksera_b4">Exports TTF and WOFF2 fonts with auto-update check</li>
-              </ul>
-            </div>
-            <div class="tool-foot">
-              <div class="chips">
-                <span class="chip">Windows</span>
-              </div>
-              <span class="tool-link" data-i18n="aksera_link">Open Aksera →</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section id="principles" class="band">
-      <div class="band-head">
-        <span class="mono-label" data-i18n="s2_tag">02 / PRINCIPLES</span>
-        <span class="mono-label" data-i18n="s2_sub">SHARED STANDARDS</span>
-      </div>
-      <div class="principles-grid">
-        <article class="p-card">
-          <svg class="p-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="3" y="4" width="14" height="10" rx="1.5"/><path d="M7 17h6M10 14v3"/>
-          </svg>
-          <h3 data-i18n="p1_title">Offline by default</h3>
-          <p data-i18n="p1_desc">Artwork, UFO font projects, and exports stay on your computer without cloud uploads.</p>
-        </article>
-
-        <article class="p-card">
-          <svg class="p-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"/><path d="M7 10l2 2 4-4"/>
-          </svg>
-          <h3 data-i18n="p2_title">No subscriptions</h3>
-          <p data-i18n="p2_desc">Editing, checking, and export tools run without accounts, watermarks, or paywalls.</p>
-        </article>
-
-        <article class="p-card">
-          <svg class="p-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M7 6L3 10l4 4M13 6l4 4-4 4M11 4l-2 12"/>
-          </svg>
-          <h3 data-i18n="p3_title">MIT open source</h3>
-          <p data-i18n="p3_desc">Inspect the Rust source code on GitHub and own everything you create.</p>
-        </article>
-
-        <article class="p-card">
-          <svg class="p-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M10 2l6 2.5v5c0 3.8-2.5 6.8-6 8.5-3.5-1.7-6-4.7-6-8.5v-5L10 2z"/><path d="M7.5 10l1.8 1.8 3.2-3.6"/>
-          </svg>
-          <h3 data-i18n="p4_title">SHA-256 verified</h3>
-          <p data-i18n="p4_desc">Every release publishes SHA256SUMS.txt so downloads can be verified before running.</p>
-        </article>
-
-        <article class="p-card">
-          <svg class="p-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3a11 11 0 0 1 0 14M10 3a11 11 0 0 0 0 14"/>
-          </svg>
-          <h3 data-i18n="p5_title">EN and ID built in</h3>
-          <p data-i18n="p5_desc">Both desktop apps and their landing pages switch cleanly between English and Indonesian.</p>
-        </article>
-
-        <article class="p-card">
-          <svg class="p-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="7" cy="10" r="3.2"/><path d="M10.2 10H17M14.5 10v2.5M17 10v2.5"/>
-          </svg>
-          <h3 data-i18n="p6_title">Bring your own AI key</h3>
-          <p data-i18n="p6_desc">AI helpers stay off until you add your own API key directly to the app.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="band closing-band">
-      <div class="closing-inner">
-        <span class="mono-label" data-i18n="s3_tag">START</span>
-        <h2 data-i18n="closing_title">Pick your tool.</h2>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="/trasea/" data-i18n="trasea_open">Open Trasea</a>
-          <a class="btn btn-outline" href="/aksera/" data-i18n="aksera_open">Open Aksera</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <a class="wordmark" href="./" aria-label="finstools home">
-          <span class="wordmark-text">finstools<span class="wm-handle" aria-hidden="true"></span><span class="wm-node" aria-hidden="true"></span></span>
-        </a>
-        <p data-i18n="ft_about">Offline creative desktop tools built in Rust by Finarfin12.</p>
-        <span class="footer-copy" data-i18n="ft_copy">finstools © 2026 Finarfin12</span>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="mono-label">Trasea</h3>
-        <ul>
-          <li><a href="/trasea/" data-i18n="ft_landing">Landing</a></li>
-          <li><a href="/trasea/#download" data-i18n="ft_download">Download</a></li>
-          <li><a href="https://github.com/Finarfin12/trasea/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
-          <li><a href="https://github.com/Finarfin12/trasea" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="mono-label">Aksera</h3>
-        <ul>
-          <li><a href="/aksera/" data-i18n="ft_landing">Landing</a></li>
-          <li><a href="/aksera/#download" data-i18n="ft_download">Download</a></li>
-          <li><a href="https://github.com/Finarfin12/aksera/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
-          <li><a href="https://github.com/Finarfin12/aksera" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="mono-label" data-i18n="ft_source">Source</h3>
-        <ul>
-          <li><a href="https://github.com/Finarfin12" target="_blank" rel="noopener" data-i18n="ft_profile">GitHub profile</a></li>
-          <li><a href="https://github.com/Finarfin12/trasea/issues" target="_blank" rel="noopener">Trasea Issues</a></li>
-          <li><a href="https://github.com/Finarfin12/aksera/issues" target="_blank" rel="noopener">Aksera Issues</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
-
-  <script src="./i18n.js?v=2.0"></script>
-  <script src="./app.js?v=2.0"></script>
+<section class="sec close" id="start">
+<h2><span data-i18n="closing_a"></span> <span class="acc" data-i18n="closing_b"></span></h2>
+<div class="btns"><a class="btn pri" href="/trasea/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="trasea_open"></span></a><a class="btn out" href="/aksera/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="aksera_open"></span></a></div>
+</section>
+</div>
+</main>
+<div class="wrap">
+<footer class="foot">
+<div class="fg">
+<div class="fc brand"><a class="logo2" href="#top" aria-label="finstools"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h14v4H9.500v4H16v4H9.500v6H5z" fill="currentColor"/><rect x="16.500" y="3" width="4" height="4" fill="#6d8cff"/></svg><span>FINSTOOLS</span></a><p data-i18n="ft_about"></p></div>
+<div class="fc"><h4 data-i18n="ft_h_trasea"></h4><a href="/trasea/" data-i18n="ft_landing"></a><a href="/trasea/#download" data-i18n="ft_download"></a><a href="https://github.com/Finarfin12/trasea" data-i18n="ft_source"></a></div>
+<div class="fc"><h4 data-i18n="ft_h_aksera"></h4><a href="/aksera/" data-i18n="ft_landing"></a><a href="/aksera/#download" data-i18n="ft_download"></a><a href="https://github.com/Finarfin12/aksera" data-i18n="ft_source"></a></div>
+<div class="fc"><h4 data-i18n="ft_h_project"></h4><a href="https://github.com/Finarfin12" data-i18n="ft_profile"></a><a href="https://github.com/Finarfin12/trasea/blob/main/CHANGELOG.md" data-i18n="ft_changelog"></a><a href="https://github.com/Finarfin12/trasea/issues" data-i18n="ft_issues"></a></div>
+</div>
+<div class="fb"><span data-i18n="ft_copy"></span><span data-i18n="ft_mit"></span></div>
+</footer>
+</div>
+<div class="ruler" id="ruler" aria-hidden="true"></div>
+<script src="i18n.js?v=3.0"></script>
+<script src="app.js?v=3.0"></script>
 </body>
 </html>

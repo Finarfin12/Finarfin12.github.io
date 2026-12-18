@@ -9,17 +9,25 @@ Unified entry page for two offline desktop creative tools by Finarfin12:
 
 ## Page Sections
 
-- **Hero showcase:** Centered overview with direct buttons and two overlapping desktop app windows (`Trasea` and `Aksera`).
-- **01 / Tools:** Alternating showcase cards with 16:10 app screenshots, 3 feature thumbnails each, live release badges, feature highlights, and platform chips.
-- **02 / Principles:** Six shared standards covering offline workflow, no subscriptions, MIT open source, SHA-256 checksums, EN/ID support, and optional BYOK AI.
-- **Closing & footer:** Direct links to both landing pages, download sections, changelogs, and GitHub issues.
+- **Hero:** A wide FINSTOOLS wordmark over an animated spiral drawn on a 2D canvas, with floating feature icon tiles, a section index, and a measuring ruler on the right edge.
+- **01 / Two apps:** App tiles, a grid of 12 feature icons, direct buttons, and a share row (copy link, X, Reddit, Bluesky, LinkedIn).
+- **02 / Tool list:** Eight dense cells (four per app) separated by thin lines, each with a full-width screenshot, a stacked icon, a two-color name, live release badges, and platform chips.
+- **03 / Principles:** Six shared standards covering offline workflow, no subscriptions, MIT open source, SHA-256 checksums, EN/ID support, and bring-your-own AI key.
+- **04 / Flow:** A three-step path from sketch to font.
+- **Closing and footer:** Direct links to both landing pages, download sections, changelogs, and GitHub issues.
+
+## Design
+
+Dark by default with a light theme toggle (saved in `localStorage`). Layout is a centered 1280 px frame with thin lines, square boxes, mono uppercase labels, and rounded icon tiles only.
 
 ## Architecture
 
-- Static HTML, CSS, and JavaScript with self-hosted `Space Grotesk` and `JetBrains Mono` fonts and WebP screenshots (no CDN, no analytics, no cookies).
+- Static HTML, CSS, and JavaScript. No CDN, no analytics, no cookies, no third-party scripts.
+- Self-hosted fonts under the SIL Open Font License, with license files in `fonts/`: Archivo, Inter, Geist Mono, and Instrument Serif Italic.
+- Icons are original SVG tiles in `img/icons/`; screenshots are WebP files in `img/shots/`.
 - Queries only the public GitHub Releases API (`Finarfin12/trasea` and `Finarfin12/aksera`) with 15-minute `localStorage` caching and static version fallbacks.
-- Clicking any showcase window or tool card opens its dedicated project landing page in the same tab.
+- The spiral pauses when offscreen or when the tab is hidden, and shows a still frame under reduced motion.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE). Fonts keep their own OFL licenses in `fonts/`.

@@ -9,17 +9,25 @@ Halaman depan terpadu untuk dua alat kreatif desktop offline karya Finarfin12:
 
 ## Isi Halaman
 
-- **Etalase hero:** Ringkasan rata tengah dengan dua tombol langsung dan dua jendela aplikasi desktop asli (`Trasea` dan `Aksera`) yang saling menumpuk tipis.
-- **01 / Alat:** Dua kartu etalase bergantian dengan screenshot utama 16:10, 3 thumbnail fitur per alat, badge versi rilis, ringkasan fitur, dan chip platform.
-- **02 / Prinsip:** Enam standar bersama tentang kerja offline, tanpa langganan, open source MIT, verifikasi SHA-256, dwibahasa EN/ID, serta kunci API AI sendiri.
-- **Penutup & footer:** Tautan langsung ke kedua halaman landing, bagian unduhan, changelog, dan daftar issue GitHub.
+- **Hero:** Wordmark FINSTOOLS yang lebar di atas spiral animasi (canvas 2D), dengan ubin ikon fitur yang melayang, indeks bagian, dan penggaris di tepi kanan.
+- **01 / Dua aplikasi:** Ubin aplikasi, grid 12 ikon fitur, tombol langsung, dan baris bagikan (salin tautan, X, Reddit, Bluesky, LinkedIn).
+- **02 / Daftar alat:** Delapan sel padat (empat per aplikasi) dipisah garis tipis, masing-masing dengan screenshot selebar sel, ikon bertumpuk, nama dua warna, badge versi rilis, dan chip platform.
+- **03 / Prinsip:** Enam standar bersama tentang kerja offline, tanpa langganan, open source MIT, verifikasi SHA-256, dwibahasa EN/ID, serta kunci API AI sendiri.
+- **04 / Alur:** Tiga langkah dari sketsa ke font.
+- **Penutup dan footer:** Tautan langsung ke kedua halaman landing, bagian unduhan, changelog, dan daftar issue GitHub.
+
+## Desain
+
+Gelap secara bawaan dengan tombol tema terang (disimpan di `localStorage`). Tata letak berupa bingkai 1280 px di tengah dengan garis tipis, kotak siku, label mono huruf kapital, dan hanya ubin ikon yang membulat.
 
 ## Arsitektur
 
-- HTML, CSS, dan JavaScript statis dengan font `Space Grotesk` dan `JetBrains Mono` yang di-host sendiri serta screenshot WebP (tanpa CDN, tanpa analitik, tanpa cookie).
+- HTML, CSS, dan JavaScript statis. Tanpa CDN, tanpa analitik, tanpa cookie, tanpa skrip pihak ketiga.
+- Font di-host sendiri dengan lisensi SIL Open Font License, berkas lisensi ada di `fonts/`: Archivo, Inter, Geist Mono, dan Instrument Serif Italic.
+- Ikon berupa ubin SVG orisinal di `img/icons/`; screenshot berupa WebP di `img/shots/`.
 - Hanya memanggil API publik GitHub Releases (`Finarfin12/trasea` dan `Finarfin12/aksera`) dengan cache `localStorage` 15 menit dan cadangan versi statis.
-- Mengklik jendela etalase atau kartu alat langsung membuka halaman landing proyek masing-masing di tab yang sama.
+- Spiral berhenti saat di luar layar atau tab tersembunyi, dan tampil diam bila gerak dikurangi.
 
 ## Lisensi
 
-Lisensi MIT. Lihat [LICENSE](LICENSE).
+Lisensi MIT. Lihat [LICENSE](LICENSE). Font memakai lisensi OFL masing-masing di `fonts/`.
